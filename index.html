@@ -469,6 +469,61 @@
     color: var(--text);
   }
 
+  /* Le titre sous la vignette mene a la page dediee de la video,
+     le bouton a cote copie son adresse pour l'envoyer a un client. */
+  .video-label {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .video-label-txt { flex: 1; min-width: 0; }
+
+  a.video-page {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s, border-color 0.25s;
+  }
+  a.video-page:hover, a.video-page:focus-visible {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  .video-copier {
+    flex: 0 0 auto;
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    background: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--muted);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.25s, color 0.25s, background 0.25s, border-color 0.25s;
+  }
+  .video-copier svg {
+    width: 15px; height: 15px;
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
+  }
+  .video-card:hover .video-copier, .video-copier:focus-visible { opacity: 1; }
+  .video-copier:hover { background: var(--gold); border-color: var(--gold); color: #0A0A0A; }
+  .video-copier.ok { background: var(--gold); border-color: var(--gold); color: #0A0A0A; opacity: 1; }
+  /* sur ecran tactile il n'y a pas de survol : le bouton reste visible */
+  @media (hover: none) { .video-copier { opacity: 0.8; } }
+
+  /* message bref affiche apres une copie */
+  .toast {
+    position: fixed; left: 50%; bottom: 2rem; z-index: 400;
+    transform: translateX(-50%) translateY(0.8rem);
+    background: var(--gold); color: #0A0A0A;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 0.7rem 1.3rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   .video-kicker {
     display: block;
     font-size: 0.72rem;
@@ -1002,35 +1057,35 @@
   <h2 class="section-title" data-i18n="section_showreel_title">Showreel</h2>
   <div class="section-line"></div>
   <div class="video-grid">
-    <div class="video-card">
+    <div class="video-card" data-slug="red-komodo-fpv-et-dji-inspire-3-showreel">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1012702143?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Red Komodo FPV &amp; DJI Inspire 3 Showreel</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/red-komodo-fpv-et-dji-inspire-3-showreel/">Red Komodo FPV &amp; DJI Inspire 3 Showreel</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="showreel-fpv-gopro">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1044330739?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Showreel FPV GoPro</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/showreel-fpv-gopro/">Showreel FPV GoPro</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="fpv-gopro-showreel-2023">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1012655044?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">FPV GoPro Showreel 2023</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/fpv-gopro-showreel-2023/">FPV GoPro Showreel 2023</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="1mn-showreel">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/549449379?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">1mn ShowReel</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/1mn-showreel/">1mn ShowReel</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="action-showreel-2020">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1012654738?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Action Showreel 2020</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/action-showreel-2020/">Action Showreel 2020</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -1049,107 +1104,107 @@
   </div>
 
   <div class="video-grid">
-    <div class="video-card" data-client="lapland" data-vid="1013440927">
+    <div class="video-card" data-client="lapland" data-vid="1013440927" data-slug="lapland-ice-driving">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1013440927?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Lapland Ice Driving</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/lapland-ice-driving/">Lapland Ice Driving</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="lapland" data-only="1">
+    <div class="video-card" data-client="lapland" data-only="1" data-slug="lid-mood-2026">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1216094437?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">LID Mood 2026</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/lid-mood-2026/">LID Mood 2026</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="lapland" data-only="1">
+    <div class="video-card" data-client="lapland" data-only="1" data-slug="ai-action-2026">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1216094436?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">AI Action 2026</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/ai-action-2026/">AI Action 2026</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="immobilier">
+    <div class="video-card" data-client="immobilier" data-slug="blackrock-real-estate-forum-2025">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1122195115?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">BlackRock Real Estate Forum 2025</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/blackrock-real-estate-forum-2025/">BlackRock Real Estate Forum 2025</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="immobilier" data-only="1">
+    <div class="video-card" data-client="immobilier" data-only="1" data-slug="real-estate-showreel-3-0">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1224971875?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Real estate showreel 3.0</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/real-estate-showreel-3-0/">Real estate showreel 3.0</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="capital-com-goodwood">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1216096018?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Capital.com @ Goodwood</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/capital-com-goodwood/">Capital.com @ Goodwood</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="commencal-bikes-tempo-power-hugo-frixtalon">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1045665790?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">COMMENCAL BIKES TEMPO POWER — Hugo Frixtalon</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/commencal-bikes-tempo-power-hugo-frixtalon/">COMMENCAL BIKES TEMPO POWER — Hugo Frixtalon</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="a-vip-week-end-in-milano-by-iqos">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/652160973?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">A VIP Week End in Milano by IQOS</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/a-vip-week-end-in-milano-by-iqos/">A VIP Week End in Milano by IQOS</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="harley-fmx">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1219796141?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Harley FMX</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/harley-fmx/">Harley FMX</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="dji-lyon">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1012654380?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">DJI Lyon</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/dji-lyon/">DJI Lyon</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="decathlon">
+    <div class="video-card" data-client="decathlon" data-slug="decathlon-snowboard-2024">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/860047977?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Decathlon Snowboard 2024</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/decathlon-snowboard-2024/">Decathlon Snowboard 2024</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="lapland" data-vid="1222944731">
+    <div class="video-card" data-client="lapland" data-vid="1222944731" data-slug="porsche-gt3-lapland-ice-driving">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1222944731?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Porsche GT3 @ Lapland Ice Driving</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/porsche-gt3-lapland-ice-driving/">Porsche GT3 @ Lapland Ice Driving</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="the-goodwood-experience">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1197947893?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">The Goodwood Experience</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/the-goodwood-experience/">The Goodwood Experience</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="decathlon">
+    <div class="video-card" data-client="decathlon" data-slug="decathlon-snowboard-2025">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1035568075?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Decathlon Snowboard 2025</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/decathlon-snowboard-2025/">Decathlon Snowboard 2025</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="descote-teaser">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1225184076?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Descote Teaser</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/descote-teaser/">Descote Teaser</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="autres">
+    <div class="video-card" data-client="autres" data-slug="method-boat">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/364469394?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Method Boat</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/method-boat/">Method Boat</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card" data-client="decathlon">
+    <div class="video-card" data-client="decathlon" data-slug="product-development-a-collaboration-with-decathlon">
       <div class="video-embed">
         <iframe src="https://player.vimeo.com/video/1012669213?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen"></iframe>
       </div>
-      <div class="video-label">Product Development, a collaboration with Decathlon</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/product-development-a-collaboration-with-decathlon/">Product Development, a collaboration with Decathlon</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
   </div>
 </section>
@@ -1159,29 +1214,29 @@
   <h2 class="section-title" data-i18n="section_aerial_title">Aerial Cinematography</h2>
   <div class="section-line"></div>
   <div class="video-grid">
-    <div class="video-card">
+    <div class="video-card" data-slug="go-full-throttle-with-the-line-optic">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/3lZXf10qcyM?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="Go Full Throttle with the LINE Optic"></iframe>
       </div>
-      <div class="video-label"><span class="video-kicker">Almo Film X Line Ski</span>Go Full Throttle with the LINE Optic</div>
+      <div class="video-label"><span class="video-label-txt"><span class="video-kicker">Almo Film X Line Ski</span><a class="video-page" href="v/go-full-throttle-with-the-line-optic/">Go Full Throttle with the LINE Optic</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="defy-the-norm-english-version">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/AA5DgSKG1Qg?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="DEFY THE NORM"></iframe>
       </div>
-      <div class="video-label"><span class="video-kicker">Almo Film X Ekoi</span>Defy The Norm — English version</div>
+      <div class="video-label"><span class="video-label-txt"><span class="video-kicker">Almo Film X Ekoi</span><a class="video-page" href="v/defy-the-norm-english-version/">Defy The Norm — English version</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="reborn-edgar-briole">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/dXFAO7KlZQI?feature=oembed&start=67" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="REBORN - EDGAR BRIOLE"></iframe>
       </div>
-      <div class="video-label"><span class="video-kicker">Commencal Edgar Briole</span>Reborn — Edgar Briole</div>
+      <div class="video-label"><span class="video-label-txt"><span class="video-kicker">Commencal Edgar Briole</span><a class="video-page" href="v/reborn-edgar-briole/">Reborn — Edgar Briole</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="the-art-of-movement-angle-3">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/JLrqOXJNO0Q?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="THE ART OF MOVEMENT - Angle 3"></iframe>
       </div>
-      <div class="video-label"><span class="video-kicker">Commencal — The Art of Movement</span>The Art of Movement — Angle 3</div>
+      <div class="video-label"><span class="video-label-txt"><span class="video-kicker">Commencal — The Art of Movement</span><a class="video-page" href="v/the-art-of-movement-angle-3/">The Art of Movement — Angle 3</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
   </div>
 
@@ -1189,35 +1244,35 @@
   <h3 class="subsection-title">Candide</h3>
   <div class="subsection-line"></div>
   <div class="video-grid">
-    <div class="video-card">
+    <div class="video-card" data-slug="candide-thovex-les-tufs">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/_smOoXDuyJU?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="Candide Thovex - Les Tufs"></iframe>
       </div>
-      <div class="video-label">Candide Thovex — Les Tufs</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/candide-thovex-les-tufs/">Candide Thovex — Les Tufs</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="candide-thovex-l-aiguille-percee">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/ux08B6U6upw?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="Candide Thovex - L'Aiguille percée"></iframe>
       </div>
-      <div class="video-label">Candide Thovex — L'Aiguille percée</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/candide-thovex-l-aiguille-percee/">Candide Thovex — L&#x27;Aiguille percée</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="candide-thovex-pretty-tight">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/p-mZTR1glq4?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="Candide Thovex - Pretty tight"></iframe>
       </div>
-      <div class="video-label">Candide Thovex — Pretty Tight</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/candide-thovex-pretty-tight/">Candide Thovex — Pretty Tight</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="candide-thovex-yellow-pow">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/7XCZf6jUnOQ?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="Candide Thovex - Yellow pow"></iframe>
       </div>
-      <div class="video-label">Candide Thovex — Yellow Pow</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/candide-thovex-yellow-pow/">Candide Thovex — Yellow Pow</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
-    <div class="video-card">
+    <div class="video-card" data-slug="candide-thovex-some-laps-in-crans-montana-park">
       <div class="video-embed">
         <iframe src="https://www.youtube.com/embed/0Po24ujWKlQ?feature=oembed" allowfullscreen allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" title="Candide Thovex - Some laps in Crans-Montana Park"></iframe>
       </div>
-      <div class="video-label">Candide Thovex — Some Laps in Crans-Montana Park</div>
+      <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/candide-thovex-some-laps-in-crans-montana-park/">Candide Thovex — Some Laps in Crans-Montana Park</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
   </div>
   </div>
@@ -1842,6 +1897,60 @@
 
   tvConstruire();
 
+  // ─── Page dediee d'une video : lien du titre, copie de l'adresse ───
+  function afficherToast(texte) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = texte;
+    t.classList.add('visible');
+    clearTimeout(afficherToast.minuteur);
+    afficherToast.minuteur = setTimeout(function () { t.classList.remove('visible'); }, 2200);
+  }
+
+  function copierTexte(txt) {
+    // repli pour les navigateurs sans presse-papiers moderne, ou quand il refuse
+    function ancienneMethode() {
+      return new Promise(function (ok, ko) {
+        var z = document.createElement('textarea');
+        z.value = txt;
+        z.setAttribute('readonly', '');
+        z.style.position = 'fixed';
+        z.style.top = '0';
+        z.style.opacity = '0';
+        document.body.appendChild(z);
+        z.select();
+        z.setSelectionRange(0, txt.length);
+        var fait = false;
+        try { fait = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(z);
+        if (fait) { ok(); } else { ko(new Error('copie refusee')); }
+      });
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(txt).catch(ancienneMethode);
+    }
+    return ancienneMethode();
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var lien = e.target.closest('a.video-page');
+    if (lien) {
+      mesurer('page-video', { titre: lien.textContent.trim(), vers: lien.getAttribute('href') });
+      return;
+    }
+    var btn = e.target.closest('.video-copier');
+    if (!btn) return;
+    var cible = btn.parentElement.querySelector('a.video-page');
+    if (!cible) return;
+    copierTexte(cible.href).then(function () {
+      btn.classList.add('ok');
+      setTimeout(function () { btn.classList.remove('ok'); }, 1400);
+      afficherToast('Lien copié');
+      mesurer('copie-lien', { titre: cible.textContent.trim(), vers: cible.getAttribute('href') });
+    }).catch(function () { afficherToast('Copie impossible'); });
+  });
+
   (function initLang() {
     var saved = 'fr';
     try { saved = localStorage.getItem('whyfilm_lang') || 'fr'; } catch (e) {}
@@ -1853,5 +1962,7 @@
   filterRealisations('tous', false);
   ouvrirDepuisURL();
 </script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
