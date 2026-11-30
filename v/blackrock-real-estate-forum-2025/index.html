@@ -119,15 +119,25 @@
 
   .solo-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.4rem; }
   .solo-btn {
-    display: inline-block; padding: 0.85rem 1.7rem;
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.85rem 1.7rem;
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 0.82rem; letter-spacing: 0.2em; text-transform: uppercase;
-    text-decoration: none; transition: background 0.25s, color 0.25s, border-color 0.25s;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
     border: 1px solid var(--gold); background: var(--gold); color: #0A0A0A;
   }
   .solo-btn:hover { background: transparent; color: var(--gold); }
   .solo-btn--ghost { background: transparent; color: var(--text); border-color: rgba(255,255,255,0.22); }
   .solo-btn--ghost:hover { border-color: var(--gold); color: var(--gold); background: transparent; }
+  .solo-btn svg {
+    width: 16px; height: 16px; flex: 0 0 auto;
+    fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round;
+  }
+  /* confirmation apres la copie */
+  .solo-btn.ok, .solo-btn.ok:hover {
+    background: var(--gold); border-color: var(--gold); color: #0A0A0A;
+  }
 
   footer {
     border-top: 1px solid rgba(255,255,255,0.07);
@@ -140,9 +150,24 @@
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--gold); }
 
+  /* message bref affiche apres une copie */
+  .toast {
+    position: fixed; left: 50%; bottom: 2rem; z-index: 400;
+    transform: translateX(-50%) translateY(0.8rem);
+    background: var(--gold); color: #0A0A0A;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 0.7rem 1.3rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .toast.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+
   @media (max-width: 700px) {
     .nav-inner { padding: 0 1.1rem; }
     .solo { padding: 1.6rem 1.1rem 3rem; }
+    .solo-actions { gap: 0.7rem; }
+    .solo-btn { padding: 0.8rem 1.2rem; }
   }
 </style>
 </head>
@@ -165,7 +190,8 @@
     <h1>BlackRock Real Estate Forum 2025</h1>
     <p class="solo-credit">Réalisation <strong>WHY FILM</strong> — drone &amp; FPV, Franky Moiss</p>
     <div class="solo-actions">
-      <a class="solo-btn" href="../../#realisations">Voir d'autres films</a>
+      <button type="button" class="solo-btn" id="copier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg><span>Copier le lien</span></button>
+      <a class="solo-btn solo-btn--ghost" href="../../#realisations">Voir d'autres films</a>
       <a class="solo-btn solo-btn--ghost" href="mailto:f@whyfilm.eu">f@whyfilm.eu</a>
     </div>
   </div>
@@ -174,6 +200,55 @@
 <footer>
   <a href="../../">Why Film</a> — Filmaker · Drone &amp; FPV · <a href="mailto:f@whyfilm.eu">f@whyfilm.eu</a>
 </footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('copier');
+    var zone = document.getElementById('toast');
+    // l'adresse publique de la page, jamais celle de la barre d'adresse
+    var adresse = document.querySelector('link[rel="canonical"]').href;
+
+    function montrer(txt) {
+      zone.textContent = txt;
+      zone.classList.add('visible');
+      clearTimeout(montrer.minuteur);
+      montrer.minuteur = setTimeout(function () { zone.classList.remove('visible'); }, 2200);
+    }
+
+    // repli pour les navigateurs sans presse-papiers moderne, ou quand il refuse
+    function ancienneMethode() {
+      return new Promise(function (ok, ko) {
+        var z = document.createElement('textarea');
+        z.value = adresse;
+        z.setAttribute('readonly', '');
+        z.style.position = 'fixed';
+        z.style.top = '0';
+        z.style.opacity = '0';
+        document.body.appendChild(z);
+        z.select();
+        z.setSelectionRange(0, adresse.length);
+        var fait = false;
+        try { fait = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(z);
+        if (fait) { ok(); } else { ko(new Error('copie refusee')); }
+      });
+    }
+
+    btn.addEventListener('click', function () {
+      var p = (navigator.clipboard && window.isSecureContext)
+        ? navigator.clipboard.writeText(adresse).catch(ancienneMethode)
+        : ancienneMethode();
+      p.then(function () {
+        btn.classList.add('ok');
+        setTimeout(function () { btn.classList.remove('ok'); }, 1400);
+        montrer('Lien copié');
+        try { if (window.umami && umami.track) umami.track('copie-lien', { vers: adresse }); } catch (e) {}
+      }).catch(function () { montrer('Copie impossible'); });
+    });
+  })();
+</script>
 
 </body>
 </html>
