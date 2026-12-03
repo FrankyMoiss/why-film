@@ -272,11 +272,43 @@
   }
   .tv-strip::-webkit-scrollbar { display: none; }
 
-  .tv-card {
-    display: block;
+  /* enveloppe : porte la largeur et l'effet de survol, pour que le bouton
+     de copie suive la vignette au lieu de flotter a cote */
+  .tv-card-wrap {
+    position: relative;
     flex: 0 0 auto;
     width: 208px;
     scroll-snap-align: start;
+    transition: transform 0.22s ease;
+  }
+  .tv-card-wrap:hover, .tv-card-wrap:focus-within { transform: translateY(-4px) scale(1.045); }
+
+  .tv-copier {
+    position: absolute;
+    top: 7px; right: 7px;
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    background: rgba(10,10,10,0.7);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: var(--text);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.22s, background 0.22s, color 0.22s, border-color 0.22s;
+  }
+  .tv-copier svg {
+    width: 14px; height: 14px;
+    fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+  }
+  .tv-card-wrap:hover .tv-copier, .tv-copier:focus-visible { opacity: 1; }
+  .tv-copier:hover, .tv-copier.ok {
+    background: var(--gold); border-color: var(--gold); color: #0A0A0A; opacity: 1;
+  }
+  /* sur ecran tactile il n'y a pas de survol : le bouton reste visible */
+  @media (hover: none) { .tv-copier { opacity: 0.85; } }
+
+  .tv-card {
+    display: block;
+    width: 100%;
     background: none;
     border: none;
     padding: 0;
@@ -307,9 +339,9 @@
     transition: filter 0.22s ease;
   }
 
-  .tv-card:hover, .tv-card:focus-visible { transform: translateY(-4px) scale(1.045); outline: none; }
-  .tv-card:hover .tv-thumb img, .tv-card:focus-visible .tv-thumb img { filter: saturate(1) brightness(1); }
-  .tv-card:hover .tv-thumb, .tv-card:focus-visible .tv-thumb {
+  .tv-card:focus-visible { outline: none; }
+  .tv-card-wrap:hover .tv-thumb img, .tv-card:focus-visible .tv-thumb img { filter: saturate(1) brightness(1); }
+  .tv-card-wrap:hover .tv-thumb, .tv-card:focus-visible .tv-thumb {
     border-color: rgba(212,160,23,0.55);
     box-shadow: 0 14px 34px rgba(0,0,0,0.65);
   }
@@ -400,6 +432,9 @@
   }
 
   .featured-label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
     padding: 1.1rem 1.4rem;
     font-family: 'Barlow Condensed', sans-serif;
     font-size: 1.15rem;
@@ -477,7 +512,11 @@
     gap: 0.7rem;
   }
 
-  .video-label-txt { flex: 1; min-width: 0; }
+  .video-label-txt, .featured-label-txt { flex: 1; min-width: 0; }
+
+  /* sous le grand lecteur, le bouton reste visible sans survol */
+  .featured-label .video-copier { opacity: 0.7; }
+  .featured-video:hover .video-copier { opacity: 1; }
 
   a.video-page {
     color: inherit;
@@ -1044,8 +1083,11 @@
       <iframe id="tv-player" src="https://player.vimeo.com/video/1237708201?title=0&byline=0&portrait=0" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
     </div>
     <div class="featured-label">
-      <span class="tv-now-kicker" id="tv-now-kicker" data-i18n="tv_latest">Latest</span>
-      <span id="tv-now-title">Air Time in Saas Fee All Star Game</span>
+      <span class="featured-label-txt">
+        <span class="tv-now-kicker" id="tv-now-kicker" data-i18n="tv_latest">Latest</span>
+        <span id="tv-now-title">Air Time in Saas Fee All Star Game</span>
+      </span>
+      <button type="button" class="video-copier" id="tv-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button>
     </div>
   </div>
 
@@ -1786,6 +1828,13 @@
     try { if (window.umami && umami.track) umami.track(nom, donnees || {}); } catch (e) {}
   }
 
+  // icone de lien, la meme partout
+  var ICONE_LIEN = '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path d="M9.5 14.5 L14.5 9.5"/>' +
+    '<path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/>' +
+    '<path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/>' +
+    '</svg>';
+
   // ─── Lecteur catalogue de l'accueil ───
   // videos jouables par lien direct (#video/…) sans apparaitre dans les rangees
   var TV_EXTRAS = {
@@ -1829,6 +1878,12 @@
       var lang = document.documentElement.lang === 'en' ? 'en' : 'fr';
       kicker.textContent = I18N[cle] ? I18N[cle][lang] : cle;
     }
+    var copier = document.getElementById('tv-copier');
+    if (copier) {
+      var slug = SLUGS[v.id] || '';
+      copier.setAttribute('data-slug', slug);
+      copier.style.display = slug ? '' : 'none';
+    }
     document.querySelectorAll('.tv-card.en-cours').forEach(function (c) { c.classList.remove('en-cours'); });
     if (carte) carte.classList.add('en-cours');
     document.querySelector('.featured-video').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1851,6 +1906,9 @@
       bande.className = 'tv-strip';
 
       rang.v.forEach(function (v) {
+        var boite = document.createElement('div');
+        boite.className = 'tv-card-wrap';
+
         var carte = document.createElement('button');
         carte.type = 'button';
         carte.className = 'tv-card';
@@ -1863,7 +1921,21 @@
         if (v.k) carte.querySelector('.tv-card-kicker').textContent = v.k;
         carte.querySelector('.tv-card-title').textContent = v.t;
         carte.addEventListener('click', function () { tvJouer(rang.cle, v, carte); });
-        bande.appendChild(carte);
+        boite.appendChild(carte);
+
+        // bouton de copie du lien, comme sur les vignettes des autres pages
+        if (SLUGS[v.id]) {
+          boite.setAttribute('data-slug', SLUGS[v.id]);
+          var copier = document.createElement('button');
+          copier.type = 'button';
+          copier.className = 'tv-copier';
+          copier.title = 'Copier le lien de cette vidéo';
+          copier.setAttribute('aria-label', 'Copier le lien de cette vidéo');
+          copier.innerHTML = ICONE_LIEN;
+          boite.appendChild(copier);
+        }
+
+        bande.appendChild(boite);
       });
 
       bloc.appendChild(bande);
@@ -1874,17 +1946,22 @@
     hote.addEventListener('keydown', function (e) {
       var cible = e.target;
       if (!cible.classList || !cible.classList.contains('tv-card')) return;
-      var bande = cible.parentElement;
-      var cartes = [].slice.call(bande.children);
+      var bande = cible.closest('.tv-strip');
+      if (!bande) return;
+      var cartes = [].slice.call(bande.querySelectorAll('.tv-card'));
       var i = cartes.indexOf(cible);
       var bandes = [].slice.call(hote.querySelectorAll('.tv-strip'));
       var b = bandes.indexOf(bande);
       var suivant = null;
+      function dans(bd) {
+        var l = bd.querySelectorAll('.tv-card');
+        return l[Math.min(i, l.length - 1)];
+      }
 
       if (e.key === 'ArrowRight') suivant = cartes[i + 1];
       else if (e.key === 'ArrowLeft') suivant = cartes[i - 1];
-      else if (e.key === 'ArrowDown' && bandes[b + 1]) suivant = bandes[b + 1].children[Math.min(i, bandes[b + 1].children.length - 1)];
-      else if (e.key === 'ArrowUp' && bandes[b - 1]) suivant = bandes[b - 1].children[Math.min(i, bandes[b - 1].children.length - 1)];
+      else if (e.key === 'ArrowDown' && bandes[b + 1]) suivant = dans(bandes[b + 1]);
+      else if (e.key === 'ArrowUp' && bandes[b - 1]) suivant = dans(bandes[b - 1]);
       else return;
 
       if (suivant) {
@@ -1895,7 +1972,38 @@
     });
   }
 
+  // adresse publique de la page dediee d'une video
+  function adresseVideo(slug) {
+    return new URL('v/' + slug + '/', location.href).href;
+  }
+
+  // correspondance identifiant de video -> adresse de sa page,
+  // relevee sur les cartes des grilles pour servir aussi au lecteur d'accueil
+  var SLUGS = {};
+  (function releverSlugs() {
+    document.querySelectorAll('.video-card[data-slug]').forEach(function (c) {
+      var f = c.querySelector('iframe');
+      if (!f) return;
+      var m = f.getAttribute('src').match(/\/video\/(\d+)/) ||
+              f.getAttribute('src').match(/\/embed\/([A-Za-z0-9_-]+)/);
+      if (m) SLUGS[m[1]] = c.getAttribute('data-slug');
+    });
+    // videos presentes seulement dans le lecteur d'accueil, sans vignette de grille
+    SLUGS['1237708201'] = 'air-time-in-saas-fee-all-star-game';
+  })();
+
   tvConstruire();
+
+  // le bouton sous le grand lecteur part sur la video affichee au chargement
+  (function copierCouverture() {
+    var c = document.getElementById('tv-copier');
+    var f = document.getElementById('tv-player');
+    if (!c || !f) return;
+    var m = f.getAttribute('src').match(/\/video\/(\d+)/);
+    var slug = m ? (SLUGS[m[1]] || '') : '';
+    c.setAttribute('data-slug', slug);
+    c.style.display = slug ? '' : 'none';
+  })();
 
   // ─── Page dediee d'une video : lien du titre, copie de l'adresse ───
   function afficherToast(texte) {
@@ -1939,15 +2047,19 @@
       mesurer('page-video', { titre: lien.textContent.trim(), vers: lien.getAttribute('href') });
       return;
     }
-    var btn = e.target.closest('.video-copier');
+    var btn = e.target.closest('.video-copier, .tv-copier');
     if (!btn) return;
-    var cible = btn.parentElement.querySelector('a.video-page');
-    if (!cible) return;
-    copierTexte(cible.href).then(function () {
+    e.stopPropagation();
+    // le slug est porte par le bouton lui-meme, sinon par la carte qui l'entoure
+    var porteur = btn.closest('[data-slug]');
+    if (!porteur || !porteur.getAttribute('data-slug')) return;
+    var slug = porteur.getAttribute('data-slug');
+    var url = adresseVideo(slug);
+    copierTexte(url).then(function () {
       btn.classList.add('ok');
       setTimeout(function () { btn.classList.remove('ok'); }, 1400);
       afficherToast('Lien copié');
-      mesurer('copie-lien', { titre: cible.textContent.trim(), vers: cible.getAttribute('href') });
+      mesurer('copie-lien', { video: slug, vers: url });
     }).catch(function () { afficherToast('Copie impossible'); });
   });
 
