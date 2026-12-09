@@ -283,14 +283,21 @@
   }
   .tv-card-wrap:hover, .tv-card-wrap:focus-within { transform: translateY(-4px) scale(1.045); }
 
+  /* sous la vignette : le titre, puis le bouton de copie sur la meme ligne */
+  .tv-card-bas {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.4rem;
+  }
+  .tv-card-txt { flex: 1 1 auto; min-width: 0; cursor: pointer; }
+
   .tv-copier {
-    position: absolute;
-    top: 7px; right: 7px;
-    width: 28px; height: 28px;
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
     display: grid; place-items: center;
-    background: rgba(10,10,10,0.7);
-    border: 1px solid rgba(255,255,255,0.22);
-    color: var(--text);
+    background: none;
+    border: 1px solid rgba(255,255,255,0.16);
+    color: var(--muted);
     cursor: pointer;
     opacity: 0;
     transition: opacity 0.22s, background 0.22s, color 0.22s, border-color 0.22s;
@@ -350,7 +357,7 @@
   /* vignette en cours de lecture */
   .tv-card.en-cours .tv-thumb { border-color: var(--gold); }
   .tv-card.en-cours .tv-thumb img { filter: saturate(1) brightness(1); }
-  .tv-card.en-cours .tv-card-title { color: var(--gold); }
+  .tv-card-wrap.en-cours .tv-card-title { color: var(--gold); }
 
   .tv-card-kicker {
     display: block;
@@ -375,7 +382,7 @@
   }
 
   @media (max-width: 700px) {
-    .tv-card { width: 158px; }
+    .tv-card-wrap { width: 158px; }
     .tv-row { margin-bottom: 1.4rem; }
     .tv-row-title { font-size: 0.8rem; }
   }
@@ -1890,8 +1897,11 @@
       copier.setAttribute('data-slug', slug);
       copier.style.display = slug ? '' : 'none';
     }
-    document.querySelectorAll('.tv-card.en-cours').forEach(function (c) { c.classList.remove('en-cours'); });
-    if (carte) carte.classList.add('en-cours');
+    document.querySelectorAll('.tv-card.en-cours, .tv-card-wrap.en-cours').forEach(function (c) { c.classList.remove('en-cours'); });
+    if (carte) {
+      carte.classList.add('en-cours');
+      if (carte.parentNode && carte.parentNode.classList) carte.parentNode.classList.add('en-cours');
+    }
     document.querySelector('.featured-video').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
@@ -1921,15 +1931,24 @@
         carte.setAttribute('data-vid', v.id);
         carte.setAttribute('aria-label', v.t);
         carte.innerHTML =
-          '<span class="tv-thumb"><img src="assets/thumbs/' + v.id + '.jpg" alt="" loading="lazy" decoding="async"></span>' +
-          (v.k ? '<span class="tv-card-kicker"></span>' : '') +
-          '<span class="tv-card-title"></span>';
-        if (v.k) carte.querySelector('.tv-card-kicker').textContent = v.k;
-        carte.querySelector('.tv-card-title').textContent = v.t;
+          '<span class="tv-thumb"><img src="assets/thumbs/' + v.id + '.jpg" alt="" loading="lazy" decoding="async"></span>';
         carte.addEventListener('click', function () { tvJouer(rang.cle, v, carte); });
         boite.appendChild(carte);
 
-        // bouton de copie du lien, comme sur les vignettes des autres pages
+        // sous la vignette : le titre, puis le bouton de copie du lien
+        var bas = document.createElement('div');
+        bas.className = 'tv-card-bas';
+
+        var txt = document.createElement('div');
+        txt.className = 'tv-card-txt';
+        txt.innerHTML =
+          (v.k ? '<span class="tv-card-kicker"></span>' : '') +
+          '<span class="tv-card-title"></span>';
+        if (v.k) txt.querySelector('.tv-card-kicker').textContent = v.k;
+        txt.querySelector('.tv-card-title').textContent = v.t;
+        txt.addEventListener('click', function () { tvJouer(rang.cle, v, carte); });
+        bas.appendChild(txt);
+
         if (SLUGS[v.id]) {
           boite.setAttribute('data-slug', SLUGS[v.id]);
           var copier = document.createElement('button');
@@ -1938,9 +1957,10 @@
           copier.title = 'Copier le lien de cette vidéo';
           copier.setAttribute('aria-label', 'Copier le lien de cette vidéo');
           copier.innerHTML = ICONE_LIEN;
-          boite.appendChild(copier);
+          bas.appendChild(copier);
         }
 
+        boite.appendChild(bas);
         bande.appendChild(boite);
       });
 
