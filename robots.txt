@@ -1,0 +1,17 @@
+# whyfilm.eu — Why Film, production vidéo drone & FPV
+User-agent: *
+Allow: /
+
+# Robots des IA de recherche : explicitement autorisés
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://whyfilm.eu/sitemap.xml
