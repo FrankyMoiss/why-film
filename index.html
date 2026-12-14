@@ -1296,12 +1296,15 @@
       </div>
       <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/ai-action-2026/">AI Action 2026</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
+    <!-- En pause depuis le 14/12/2026. Pour la remettre : enlever cette ligne
+         et la ligne de fermeture de commentaire, juste apres la carte.
     <div class="video-card" data-client="immobilier" data-slug="blackrock-real-estate-forum-2025">
       <div class="video-embed">
         <iframe title="BlackRock Real Estate Forum 2025" src="https://player.vimeo.com/video/1122195115?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen" loading="lazy"></iframe>
       </div>
       <div class="video-label"><span class="video-label-txt"><a class="video-page" href="v/blackrock-real-estate-forum-2025/">BlackRock Real Estate Forum 2025</a></span><button type="button" class="video-copier" title="Copier le lien de cette vidéo" aria-label="Copier le lien de cette vidéo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 14.5 L14.5 9.5"/><path d="M11 7.5 L13 5.5a3.5 3.5 0 0 1 5 5l-2 2"/><path d="M13 16.5 L11 18.5a3.5 3.5 0 0 1-5-5l2-2"/></svg></button></div>
     </div>
+    -->
     <div class="video-card" data-client="immobilier" data-only="1" data-slug="real-estate-showreel-3-0">
       <div class="video-embed">
         <iframe title="Real estate showreel 3.0" src="https://player.vimeo.com/video/1224971875?title=0&byline=0&portrait=0" allowfullscreen allow="fullscreen" loading="lazy"></iframe>
@@ -2026,6 +2029,9 @@
     document.querySelector('.featured-video').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  // Films en pause : ils n'apparaissent plus dans les bandes, leur page reste en ligne.
+  var TV_EN_PAUSE = ["1122195115"];
+
   function tvConstruire() {
     var hote = document.getElementById('tv-rows');
     if (!hote) return;
@@ -2042,7 +2048,7 @@
       var bande = document.createElement('div');
       bande.className = 'tv-strip';
 
-      rang.v.forEach(function (v) {
+      rang.v.filter(function (v) { return TV_EN_PAUSE.indexOf(v.id) === -1; }).forEach(function (v) {
         var boite = document.createElement('div');
         boite.className = 'tv-card-wrap';
 

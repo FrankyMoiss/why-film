@@ -3,63 +3,62 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://whyfilm.eu/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/clip-video-pub-du-reperage-au-montage/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/drone-fpv-plans-impossibles-a-truquer/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/filmer-station-de-ski-drone-fpv/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/production-video-drone-savoie-haute-savoie/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/video-immobilier-drone-rhone-alpes-suisse/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/blog/video-social-media-formats-courts/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/1mn-showreel/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/549449379.jpg</video:thumbnail_loc>
       <video:title>1mn ShowReel — Why Film</video:title>
-      <video:description>1mn ShowReel — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>1mn ShowReel — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/549449379</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -68,15 +67,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/a-vip-week-end-in-milano-by-iqos/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/652160973.jpg</video:thumbnail_loc>
       <video:title>A VIP Week End in Milano by IQOS — Why Film</video:title>
-      <video:description>A VIP Week End in Milano by IQOS — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>A VIP Week End in Milano by IQOS — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/652160973</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -85,15 +83,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/action-showreel-2020/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1012654738.jpg</video:thumbnail_loc>
       <video:title>Action Showreel 2020 — Why Film</video:title>
-      <video:description>Action Showreel 2020 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Action Showreel 2020 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1012654738</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -102,15 +99,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/ai-action-2026/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1216094436.jpg</video:thumbnail_loc>
       <video:title>AI Action 2026 — Why Film</video:title>
-      <video:description>AI Action 2026 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>AI Action 2026 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1216094436</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -119,32 +115,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/air-time-in-saas-fee-all-star-game/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1237708201.jpg</video:thumbnail_loc>
       <video:title>Air Time in Saas Fee All Star Game — Why Film</video:title>
-      <video:description>Air Time in Saas Fee All Star Game — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Air Time in Saas Fee All Star Game — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1237708201</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:live>no</video:live>
-      <video:requires_subscription>no</video:requires_subscription>
-      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://whyfilm.eu/v/blackrock-real-estate-forum-2025/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <video:video>
-      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1122195115.jpg</video:thumbnail_loc>
-      <video:title>BlackRock Real Estate Forum 2025 — Why Film</video:title>
-      <video:description>BlackRock Real Estate Forum 2025 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
-      <video:player_loc>https://player.vimeo.com/video/1122195115</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -153,45 +131,94 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/candide-thovex-l-aiguille-percee/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/ux08B6U6upw.jpg</video:thumbnail_loc>
+      <video:title>Candide Thovex — L&amp;#x27;Aiguille percée — Why Film</video:title>
+      <video:description>Candide Thovex — L&amp;#x27;Aiguille percée — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/ux08B6U6upw</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/candide-thovex-les-tufs/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/_smOoXDuyJU.jpg</video:thumbnail_loc>
+      <video:title>Candide Thovex — Les Tufs — Why Film</video:title>
+      <video:description>Candide Thovex — Les Tufs — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/_smOoXDuyJU</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/candide-thovex-pretty-tight/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/p-mZTR1glq4.jpg</video:thumbnail_loc>
+      <video:title>Candide Thovex — Pretty Tight — Why Film</video:title>
+      <video:description>Candide Thovex — Pretty Tight — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/p-mZTR1glq4</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/candide-thovex-some-laps-in-crans-montana-park/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/0Po24ujWKlQ.jpg</video:thumbnail_loc>
+      <video:title>Candide Thovex — Some Laps in Crans-Montana Park — Why Film</video:title>
+      <video:description>Candide Thovex — Some Laps in Crans-Montana Park — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/0Po24ujWKlQ</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/candide-thovex-yellow-pow/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/7XCZf6jUnOQ.jpg</video:thumbnail_loc>
+      <video:title>Candide Thovex — Yellow Pow — Why Film</video:title>
+      <video:description>Candide Thovex — Yellow Pow — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/7XCZf6jUnOQ</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/capital-com-goodwood/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1216096018.jpg</video:thumbnail_loc>
       <video:title>Capital.com @ Goodwood — Why Film</video:title>
-      <video:description>Capital.com @ Goodwood — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Capital.com @ Goodwood — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1216096018</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -200,15 +227,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/commencal-bikes-tempo-power-hugo-frixtalon/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1045665790.jpg</video:thumbnail_loc>
       <video:title>COMMENCAL BIKES TEMPO POWER — Hugo Frixtalon — Why Film</video:title>
-      <video:description>COMMENCAL BIKES TEMPO POWER — Hugo Frixtalon — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>COMMENCAL BIKES TEMPO POWER — Hugo Frixtalon — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1045665790</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -217,15 +243,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/decathlon-snowboard-2024/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/860047977.jpg</video:thumbnail_loc>
       <video:title>Decathlon Snowboard 2024 — Why Film</video:title>
-      <video:description>Decathlon Snowboard 2024 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Decathlon Snowboard 2024 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/860047977</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -234,15 +259,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/decathlon-snowboard-2025/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1035568075.jpg</video:thumbnail_loc>
       <video:title>Decathlon Snowboard 2025 — Why Film</video:title>
-      <video:description>Decathlon Snowboard 2025 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Decathlon Snowboard 2025 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1035568075</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -251,21 +275,30 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/defy-the-norm-english-version/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/AA5DgSKG1Qg.jpg</video:thumbnail_loc>
+      <video:title>Defy The Norm — English version — Why Film</video:title>
+      <video:description>Defy The Norm — English version — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/AA5DgSKG1Qg</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/descote-teaser/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1225184076.jpg</video:thumbnail_loc>
       <video:title>Descote Teaser — Why Film</video:title>
-      <video:description>Descote Teaser — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Descote Teaser — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1225184076</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -274,15 +307,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/dji-lyon/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1012654380.jpg</video:thumbnail_loc>
       <video:title>DJI Lyon — Why Film</video:title>
-      <video:description>DJI Lyon — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>DJI Lyon — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1012654380</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -291,15 +323,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/fpv-gopro-showreel-2023/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1012655044.jpg</video:thumbnail_loc>
       <video:title>FPV GoPro Showreel 2023 — Why Film</video:title>
-      <video:description>FPV GoPro Showreel 2023 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>FPV GoPro Showreel 2023 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1012655044</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -308,21 +339,30 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/go-full-throttle-with-the-line-optic/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/3lZXf10qcyM.jpg</video:thumbnail_loc>
+      <video:title>Go Full Throttle with the LINE Optic — Why Film</video:title>
+      <video:description>Go Full Throttle with the LINE Optic — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/3lZXf10qcyM</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/harley-fmx/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1219796141.jpg</video:thumbnail_loc>
       <video:title>Harley FMX — Why Film</video:title>
-      <video:description>Harley FMX — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Harley FMX — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1219796141</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -331,15 +371,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/lapland-ice-driving/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1013440927.jpg</video:thumbnail_loc>
       <video:title>Lapland Ice Driving — Why Film</video:title>
-      <video:description>Lapland Ice Driving — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Lapland Ice Driving — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1013440927</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -348,15 +387,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/lid-mood-2026/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1216094437.jpg</video:thumbnail_loc>
       <video:title>LID Mood 2026 — Why Film</video:title>
-      <video:description>LID Mood 2026 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>LID Mood 2026 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1216094437</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -365,15 +403,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/method-boat/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/364469394.jpg</video:thumbnail_loc>
       <video:title>Method Boat — Why Film</video:title>
-      <video:description>Method Boat — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Method Boat — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/364469394</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -382,15 +419,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/porsche-gt3-lapland-ice-driving/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1222944731.jpg</video:thumbnail_loc>
       <video:title>Porsche GT3 @ Lapland Ice Driving — Why Film</video:title>
-      <video:description>Porsche GT3 @ Lapland Ice Driving — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Porsche GT3 @ Lapland Ice Driving — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1222944731</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -399,15 +435,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/product-development-a-collaboration-with-decathlon/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1012669213.jpg</video:thumbnail_loc>
       <video:title>Product Development, a collaboration with Decathlon — Why Film</video:title>
-      <video:description>Product Development, a collaboration with Decathlon — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Product Development, a collaboration with Decathlon — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1012669213</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -416,15 +451,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/real-estate-showreel-3-0/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1224971875.jpg</video:thumbnail_loc>
       <video:title>Real estate showreel 3.0 — Why Film</video:title>
-      <video:description>Real estate showreel 3.0 — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Real estate showreel 3.0 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1224971875</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -433,21 +467,30 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/reborn-edgar-briole/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/dXFAO7KlZQI.jpg</video:thumbnail_loc>
+      <video:title>Reborn — Edgar Briole — Why Film</video:title>
+      <video:description>Reborn — Edgar Briole — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/dXFAO7KlZQI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/red-komodo-fpv-et-dji-inspire-3-showreel/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1012702143.jpg</video:thumbnail_loc>
       <video:title>Red Komodo FPV &amp; DJI Inspire 3 Showreel — Why Film</video:title>
-      <video:description>Red Komodo FPV &amp; DJI Inspire 3 Showreel — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Red Komodo FPV &amp; DJI Inspire 3 Showreel — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1012702143</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -456,15 +499,14 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/showreel-fpv-gopro/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1044330739.jpg</video:thumbnail_loc>
       <video:title>Showreel FPV GoPro — Why Film</video:title>
-      <video:description>Showreel FPV GoPro — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>Showreel FPV GoPro — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1044330739</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
@@ -473,21 +515,30 @@
   </url>
   <url>
     <loc>https://whyfilm.eu/v/the-art-of-movement-angle-3/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <video:video>
+      <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/JLrqOXJNO0Q.jpg</video:thumbnail_loc>
+      <video:title>The Art of Movement — Angle 3 — Why Film</video:title>
+      <video:description>The Art of Movement — Angle 3 — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/JLrqOXJNO0Q</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:live>no</video:live>
+      <video:requires_subscription>no</video:requires_subscription>
+      <video:uploader info="https://whyfilm.eu/">Why Film</video:uploader>
+    </video:video>
   </url>
   <url>
     <loc>https://whyfilm.eu/v/the-goodwood-experience/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <video:video>
       <video:thumbnail_loc>https://whyfilm.eu/assets/thumbs/og/1197947893.jpg</video:thumbnail_loc>
       <video:title>The Goodwood Experience — Why Film</video:title>
-      <video:description>The Goodwood Experience — un film réalisé par Why Film, drone &amp; FPV par Franky Moiss.</video:description>
+      <video:description>The Goodwood Experience — film réalisé par Why Film, drone &amp; FPV, Franky Moiss. Production vidéo, drone et FPV en Savoie, Rhône-Alpes et Suisse.</video:description>
       <video:player_loc>https://player.vimeo.com/video/1197947893</video:player_loc>
-      <video:publication_date>2026-12-13</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:live>no</video:live>
       <video:requires_subscription>no</video:requires_subscription>
